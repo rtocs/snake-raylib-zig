@@ -1,25 +1,39 @@
 const rl = @import("raylib");
 const std = @import("std");
 
+// options
+const frame_rate = 60;
+
+const map_height = 300;
+const map_witdth = 300;
+const start_move_speed = 1;
+
+const cell_widht = 20;
+const cell_height = 20;
+
 const State = enum { new_game, in_game, score_screen };
 const GameState = struct {
     game_state: State,
-    x_max: i64,
-    y_max: i64,
 
-    map: [][]bool,
+    map: [map_height][map_witdth]bool,
+    head_pos: [2]usize,
+    food_pos: [2]usize,
+    snake_len: i64,
+    snake_mov_per_second: i64,
 
-    //
-    move_speed: i64,
-
-    curr_lenght: i64,
-    scores: std.ArrayList(i64),
+    // scores: std.ArrayList(),
 
     fn init() GameState {
         return .{};
     }
 
-    fn update(s: *GameState) void {}
+    fn addFood() void {}
+
+    // fn update(s: *GameState) void {
+    //
+    // }
+    //
+    // fn draw(s: * GameState) void {}
 };
 
 pub fn main() anyerror!void {
@@ -27,9 +41,9 @@ pub fn main() anyerror!void {
     const screenHeight = 720;
 
     rl.initWindow(screenWidth, screenHeight, "raylib-zig [core] example - basic window");
-    defer rl.closeWindow(); // Close window and OpenGL context
+    defer rl.closeWindow();
 
-    rl.setTargetFPS(60);
+    rl.setTargetFPS(frame_rate);
 
     var x: i32 = screenWidth / 2;
     var y: i32 = screenHeight / 2;
@@ -37,7 +51,7 @@ pub fn main() anyerror!void {
 
     while (!rl.windowShouldClose()) {
         if (rl.isKeyDown(.h)) {
-            x -= speed;
+            x -= speed * rl.getFrameTime();
         }
         if (rl.isKeyDown(.j)) {
             y += speed;
@@ -53,6 +67,8 @@ pub fn main() anyerror!void {
         defer rl.endDrawing();
 
         rl.clearBackground(.white);
-        rl.drawCircle(x, y, 20, .red);
+        rl.drawRectangle(x, y, cell_height, cell_widht, .red);
+        // rl.getFrameTime();
+        rl.drawFPS(0, 0);
     }
 }
