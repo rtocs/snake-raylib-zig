@@ -1,13 +1,13 @@
 const rl = @import("raylib");
 const std = @import("std");
 
-const screen_width = 800;
-const screen_height = 600;
+const screen_width = 1920;
+const screen_height = 1080;
 const cell_size = 20;
 const cols = screen_width / cell_size;
 const rows = screen_height / cell_size;
 const max_snake = (cols * rows);
-const frame_rate = 60;
+const frame_rate = 120;
 const move_interval: f64 = 0.1;
 
 const Dir = enum { up, down, left, right };
@@ -65,7 +65,6 @@ pub fn main() anyerror!void {
         if (rl.isKeyPressed(.left) and dir != .right) dir = .left;
         if (rl.isKeyPressed(.right) and dir != .left) dir = .right;
 
-        // Update snake position based on time
         while (accumulator >= move_interval) {
             accumulator -= move_interval;
 
@@ -87,7 +86,6 @@ pub fn main() anyerror!void {
 
             if (dead) {
                 resetGame();
-                // Reset accumulator after game over to prevent immediate moves
                 accumulator = 0.0;
                 continue;
             }
@@ -108,7 +106,8 @@ pub fn main() anyerror!void {
         defer rl.endDrawing();
         rl.clearBackground(.black);
 
-        var k: usize = 0;
+        var k: usize = 1;
+        rl.drawRectangle(snake[0].x * cell_size, snake[0].y * cell_size, cell_size - 1, cell_size - 1, .orange);
         while (k < snake_len) : (k += 1) {
             rl.drawRectangle(snake[k].x * cell_size, snake[k].y * cell_size, cell_size - 1, cell_size - 1, .green);
         }
