@@ -19,10 +19,19 @@
       devShells.${system}.default = pkgs.mkShell {
         nativeBuildInputs = [
           pkgs.zig
-	  pkgs.raylib
+          pkgs.raylib
+          pkgs.libX11
+          pkgs.libXcursor
+          pkgs.libXext
+          pkgs.libXfixes
+          pkgs.libXi
+          pkgs.libXinerama
+          pkgs.libXrandr
+          pkgs.libXrender
+          pkgs.libGL
         ];
         shellHook = ''
-          		echo ok
+          echo ok
         '';
       };
     };

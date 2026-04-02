@@ -3,7 +3,7 @@ const std = @import("std");
 pub fn build(b: *std.Build) void {
     const target = b.standardTargetOptions(.{});
     const optimize = b.standardOptimizeOption(.{});
-    // const mod = b.addModule("_64bit_computer", .{
+    // const mod = b.addModule("snake_raylib_zig", .{
     //     // The root source file is the "entry point" of this module. Users of
     //     // this module will only be able to access public declarations contained
     //     // in this file, which means that if you have declarations that you
@@ -32,7 +32,7 @@ pub fn build(b: *std.Build) void {
     // If neither case applies to you, feel free to delete the declaration you
     // don't need and to put everything under a single module.
     const exe = b.addExecutable(.{
-        .name = "_64bit_computer",
+        .name = "snake_raylib_zig",
         .root_module = b.createModule(.{
             // b.createModule defines a new module just like b.addModule but,
             // unlike b.addModule, it does not expose the module to consumers of
@@ -47,12 +47,12 @@ pub fn build(b: *std.Build) void {
             // List of modules available for import in source files part of the
             // root module.
             .imports = &.{
-                // Here "_64bit_computer" is the name you will use in your source code to
-                // import this module (e.g. `@import("_64bit_computer")`). The name is
+                // Here "snake_raylib_zig" is the name you will use in your source code to
+                // import this module (e.g. `@import("snake_raylib_zig")`). The name is
                 // repeated because you are allowed to rename your imports, which
                 // can be extremely useful in case of collisions (which can happen
                 // importing modules from different packages).
-                // .{ .name = "_64bit_computer", .module = mod },
+                // .{ .name = "snake_raylib_zig", .module = mod },
             },
         }),
     });
